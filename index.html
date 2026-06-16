@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국내 미니보험 시장 분석 & PBM 사업모델</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15201C; --body:#3C4A45; --muted:#8A9A93; --mint:#00C896; --mintdk:#0BBA8A;
+    --line:#E6ECE9; --card:#F5F8F6; --chip:#EAF6F1; --panel:#FFFFFF;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI","Apple SD Gothic Neo",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);background:#F0F3F1;color:var(--ink);line-height:1.65;padding:24px 16px 80px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto}
+  .eyebrow{color:var(--mintdk);font-weight:700;letter-spacing:2px;font-size:11px}
+  h1{font-size:25px;margin:4px 0 4px;font-weight:700}
+  h2{font-size:18px;margin:0;font-weight:700}
+  .nav{display:flex;gap:8px;margin:18px 0 22px;border-bottom:1px solid var(--line)}
+  .nav button{font-family:var(--font);background:none;border:none;padding:10px 4px;margin-right:18px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:.15s}
+  .nav button.active{color:var(--ink);border-bottom-color:var(--mint)}
+  .page{display:none}
+  .page.active{display:block}
+  section{margin-bottom:30px}
+  .sec-title{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .sec-title .bar{width:9px;height:20px;background:var(--mint);border-radius:2px}
+  .sec-title h2{font-size:17px;font-weight:700}
+  .lead{color:var(--body);font-size:14px;max-width:780px}
+  .es{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .es .row{padding:16px 0;border-bottom:1px solid var(--line)}
+  .es .row:last-child{border-bottom:none}
+  .es .lbl{font-size:13px;font-weight:700;color:var(--mintdk);margin-bottom:6px;letter-spacing:.3px}
+  .es .txt{font-size:14px;color:var(--ink)}
+  .es ul{margin:8px 0 0 18px}
+  .es li{font-size:13px;color:var(--body);margin-bottom:4px}
+  .es b{color:var(--ink);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  thead th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:11px 14px;font-size:11.5px;letter-spacing:.3px;white-space:nowrap}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#FAFCFB}
+  .insurer{display:inline-block;background:var(--chip);color:var(--mintdk);font-weight:700;padding:2px 8px;border-radius:6px;font-size:11.5px;white-space:nowrap}
+  .typetag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .t-travel{background:#E6F1FB;color:#0C447C}
+  .t-weather{background:#E1F5EE;color:#0F6E56}
+  .t-leisure{background:#FBEAF0;color:#72243E}
+  .t-life{background:#FAEEDA;color:#854F0B}
+  .t-health{background:#EEEDFE;color:#3C3489}
+  .t-prop{background:#F1EFE8;color:#444441}
+  .t-pet{background:#FAECE7;color:#712B13}
+  .price{font-weight:700;color:var(--ink);white-space:nowrap}
+  .na{color:var(--muted)}
+  td a{color:var(--mintdk);text-decoration:none;font-size:11.5px;font-weight:700;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+  .gotodetail{margin-top:10px;font-size:13px}
+  .gotodetail a{color:var(--mintdk);font-weight:700;text-decoration:none;cursor:pointer}
+  .gotodetail a:hover{text-decoration:underline}
+  .detailtable td{height:64px}
+  .detailtable .col-prod{width:18%;font-weight:700;color:var(--ink)}
+  .detailtable .col-ins{width:11%}
+  .detailtable .col-cov{width:31%;color:var(--body);font-size:12.5px;line-height:1.5}
+  .detailtable .col-price{width:14%}
+  .detailtable .col-tgt{width:11%;color:var(--body);font-size:12.5px}
+  .detailtable .col-usr{width:9%;font-size:12px}
+  .detailtable .col-src{width:6%}
+  .users{font-weight:700;color:var(--mintdk)}
+  .cat-block{margin-bottom:26px}
+  .cat-head{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--ink);color:#fff;border-radius:10px 10px 0 0;font-size:14px;font-weight:700}
+  .cat-head .dot{width:8px;height:8px;border-radius:2px;background:var(--mint)}
+  .cat-head .count{margin-left:auto;font-size:11.5px;color:#A9C4BB;font-weight:500}
+  .cat-block table{border-radius:0 0 12px 12px;border-top:none}
+  .note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--mint);border-radius:0 8px 8px 0;padding:12px 16px;margin-top:10px;font-size:12.5px;color:var(--body)}
+  .note b{color:var(--ink)}
+  .backbtn{font-family:var(--font);display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--body);cursor:pointer;margin-bottom:16px}
+  .backbtn:hover{border-color:var(--mint)}
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-top:6px}
+  .fnode{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .fnode.accent{background:var(--ink);border-color:var(--ink)}
+  .fnode .ic{font-size:22px;margin-bottom:6px}
+  .fnode .ti2{font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:4px;color:var(--mintdk)}
+  .fnode .tt{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .fnode .ds{font-size:11px;color:var(--body);line-height:1.4}
+  .fnode.accent .ti2{color:var(--mint)}
+  .fnode.accent .tt{color:#fff}
+  .fnode.accent .ds{color:#A9C4BB}
+  .fnode.accent .ic{color:var(--mint)}
+  .farrow{display:flex;align-items:center;justify-content:center;color:var(--mint);font-size:20px;font-weight:700;padding:0 6px;flex:0 0 auto}
+  @media(max-width:720px){
+    .farrow{transform:rotate(90deg);width:100%;padding:6px 0}
+    .fnode{min-width:100%}
+    .detailtable .col-cov,.detailtable .col-tgt{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">MARKET REFERENCE</div>
+  <h1>국내 미니보험 시장 분석 &amp; PBM 사업모델</h1>
+
+  <div class="nav">
+    <button class="active" data-p="overview">Overview</button>
+    <button data-p="detail">미니보험 상세</button>
+  </div>
+
+  <div class="page active" id="overview">
+    <section>
+      <div class="sec-title"><span class="bar"></span><h2>Executive Summary</h2></div>
+      <div class="es">
+        <div class="row">
+          <div class="lbl">미니보험(소액단기보험)이란</div>
+          <div class="txt">보장금액이 작고(수십만~수백만원) 보험기간이 짧은(하루·한 달·1년) 단일 위험 보장 상품. 2021년 보험업법 시행령 개정으로 소액단기보험업 요건이 완화되며 본격화.</div>
+        </div>
+        <div class="row">
+          <div class="lbl">국내 시장 규모 (2025)</div>
+          <div class="txt">미니보험 전체를 한 항목으로 집계한 공식 통계는 없으나, 최대 카테고리인 <b>여행자보험</b>이 연 약 927억원 규모로 추정(9개사 기준).</div>
+          <ul>
+            <li><b>여행자보험</b> — 연 ~927억원 (9개사 신계약 기준, 20대 가입비중 25%로 급증)</li>
+            <li><b>해외여행보험 (카카오페이손보 단일)</b> — 누적 가입 500만명 (’23.6 출시 → ’25.11)</li>
+            <li><b>라이프스타일·레저 (롯데 앨리스 플랫폼)</b> — 27종 운영, 누적계약 45만건+</li>
+          </ul>
+        </div>
+        <div class="row">
+          <div class="lbl">소규모(디지털·전업) 보험사 현황</div>
+          <div class="txt">미니보험을 주력으로 하는 <b>디지털 손해보험사 5곳</b>이 핵심 플레이어. 5사 모두 적자(’24년 합산 순손실 1,854억원)로, 새로운 수익원 창출 필요.</div>
+          <ul>
+            <li><b>하나손해보험</b> — 원데이보험(1일 자동차·여행 등), 펫 · 원데이 자동차 누적 1위</li>
+            <li><b>캐롯손해보험</b> — 퍼마일 자동차보험 중심 + 미니보험</li>
+            <li><b>카카오페이손해보험</b> — 해외여행·봉투·운전자보험</li>
+            <li><b>신한EZ손해보험</b> — 운동보험 4종(골프·아웃도어·자전거·국내여행, 1일 ~1,200원)</li>
+            <li><b>교보라이프플래닛</b> — 라플365미보험(취미·여가 보장)</li>
+            <li><b>동양생명·ABL생명</b> — 우리WON미니상해·깁스보험 등 (생보 계열 미니보험)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-title"><span class="bar"></span><h2>미니보험 카테고리</h2></div>
+      <table>
+        <thead><tr>
+          <th style="width:16%">보험 유형</th><th style="width:20%">대표 보험사</th><th style="width:13%">만기</th><th style="width:24%">보험료</th><th style="width:27%">규모 / 비고 (2025)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="typetag t-travel">여행</span></td><td>카카오페이·롯데·KB·한화 등</td><td>1일~89일</td><td class="price">100원~ (선택형)</td><td>연 ~927억원 · 최대 카테고리</td></tr>
+          <tr><td><span class="typetag t-weather">지수·날씨</span></td><td>삼성화재 등</td><td>월1회~3개월</td><td class="price">소액 (나이 무관)</td><td>지하철지연·계절질환 · 개인 폭염상품 부재</td></tr>
+          <tr><td><span class="typetag t-leisure">레저·라이프</span></td><td>롯데(앨리스)·신한EZ</td><td>일·회 단위</td><td class="price">1,200~3,000원</td><td>앨리스 27종 · 누적 45만건+</td></tr>
+          <tr><td><span class="typetag t-life">생활·교통</span></td><td>하나·신한EZ·메트라이프·KB 등</td><td>1일~1년</td><td class="price">1,200~5,150원</td><td>원데이차·라이더·운동·소방관 등</td></tr>
+          <tr><td><span class="typetag t-health">건강·질병</span></td><td>롯데·NH농협·동양·ABL 등</td><td>6개월~1년</td><td class="price">월 소액</td><td>미니암·용종·독감·깁스 집중보장</td></tr>
+          <tr><td><span class="typetag t-prop">재물·기기</span></td><td>통신사·삼성화재 등</td><td>구매~연 단위</td><td class="price">월 소액</td><td>스마트폰 파손·전자기기·이벤트취소</td></tr>
+          <tr><td><span class="typetag t-pet">반려동물</span></td><td>메리츠·하나손보</td><td>단기·연</td><td class="price">상품별 상이</td><td>단기 진료비·배상책임</td></tr>
+        </tbody>
+      </table>
+      <p class="gotodetail">→ <a id="link-detail">[미니보험 상세] 전체 상품 리스트 보기</a></p>
+    </section>
+
+    <section>
+      <div class="sec-title"><span class="bar"></span><h2>미니보험 × PBM 사업모델</h2></div>
+      <p class="lead" style="margin-bottom:6px;font-size:13px">보험사가 상품을 출시하면, PBM(조건부) 시스템이 지수·조건 충족 시 자동으로 검증·지급하고, 지갑을 통해 실사용자에게 도달.</p>
+      <div class="flow">
+        <div class="fnode">
+          <div class="ic"><i class="ti ti-building-bank"></i></div>
+          <div class="ti2">ISSUER</div><div class="tt">보험사 / 지자체</div>
+          <div class="ds">상품·지원금 설계<br>(보험상품 출시 or 복지예산)</div>
+        </div>
+        <div class="farrow">&rarr;</div>
+        <div class="fnode accent">
+          <div class="ic"><i class="ti ti-file-certificate"></i></div>
+          <div class="ti2">PBM SYSTEM</div><div class="tt">조건부 지급 시스템</div>
+          <div class="ds">지수·조건 충족 시<br>스마트컨트랙트 자동 검증</div>
+        </div>
+        <div class="farrow">&rarr;</div>
+        <div class="fnode">
+          <div class="ic"><i class="ti ti-wallet"></i></div>
+          <div class="ti2">WALLET</div><div class="tt">지갑 / 발행 플랫폼</div>
+          <div class="ds">지갑·발행 플랫폼을 통한<br>전송·정산</div>
+        </div>
+        <div class="farrow">&rarr;</div>
+        <div class="fnode">
+          <div class="ic"><i class="ti ti-users"></i></div>
+          <div class="ti2">USER</div><div class="tt">실사용자</div>
+          <div class="ds">청구 없이 자동 수령<br>지정 용도 사용·소각</div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:14px"><b>핵심:</b> 미니보험·복지지원금 모두 "특정 조건 충족 시 지급"이라는 동일 구조 → PBM이 청구·심사 없는 자동 정산 레이어를 제공. 밸류에셋(보험금·지원금·지역화폐)만 갈아끼우면 확장.</div>
+    </section>
+  </div>
+
+  <div class="page" id="detail">
+    <button class="backbtn" id="backbtn"><i class="ti ti-arrow-left"></i> Overview로</button>
+
+    <div class="cat-block">
+      <div class="cat-head"><span class="dot"></span>여행보험<span class="count">최대 카테고리</span></div>
+      <table class="detailtable">
+        <thead><tr><th class="col-prod">상품명</th><th class="col-ins">보험사</th><th class="col-cov">보장내용</th><th class="col-price">보험료</th><th class="col-tgt">타겟</th><th class="col-usr">실사용자</th><th class="col-src">출처</th></tr></thead>
+        <tbody>
+          <tr><td class="col-prod">해외여행보험</td><td class="col-ins"><span class="insurer">카카오페이</span></td><td class="col-cov">상해·질병 의료비, 휴대품, 항공기 지연 등 선택형 · 안전귀국 시 10% 환급</td><td class="col-price price">100원~</td><td class="col-tgt">2030 여행객</td><td class="col-usr users">누적 500만명</td><td class="col-src"><a href="https://biz.sbs.co.kr/article/20000273282" target="_blank">SBS&#8599;</a></td></tr>
+          <tr><td class="col-prod">제주 갈 땐 보험</td><td class="col-ins"><span class="insurer">롯데손보</span></td><td class="col-cov">2박3일 국내여행 중 각종 사고 보장</td><td class="col-price price">2,000원<span class="na"> /2박3일</span></td><td class="col-tgt">국내여행객</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://www.dailyenews.co.kr/news/articleView.html?idxno=46924" target="_blank">데일리e&#8599;</a></td></tr>
+          <tr><td class="col-prod">원데이 해외여행보험</td><td class="col-ins"><span class="insurer">하나손보</span></td><td class="col-cov">최소 1일부터 가입 가능한 해외·국내여행보험 · 선물하기 지원</td><td class="col-price price">1일 단위 소액</td><td class="col-tgt">단기 여행객</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://apps.apple.com/us/app/id530054969" target="_blank">앱스토어&#8599;</a></td></tr>
+          <tr><td class="col-prod">상시 가입 여행보험</td><td class="col-ins"><span class="insurer">KB·한화</span></td><td class="col-cov">출발 전 언제 어디서나 가입 가능</td><td class="col-price price">소액</td><td class="col-tgt">여행객</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://www.dailyenews.co.kr/news/articleView.html?idxno=46924" target="_blank">데일리e&#8599;</a></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>메모</b> — 9개사 ’25년 1~8월 신계약 227만건, 원수보험료 517억원, 연 ~927억원 전망. 20대 비중 ’21년 9.1%→’25년 25.1%.</div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-head"><span class="dot"></span>지수·날씨·기후 보험<span class="count">PBM과 직접 연관</span></div>
+      <table class="detailtable">
+        <thead><tr><th class="col-prod">상품명</th><th class="col-ins">보험사</th><th class="col-cov">보장내용</th><th class="col-price">보험료</th><th class="col-tgt">타겟</th><th class="col-usr">실사용자</th><th class="col-src">출처</th></tr></thead>
+        <tbody>
+          <tr><td class="col-prod">수도권지하철지연보험</td><td class="col-ins"><span class="insurer">삼성화재</span></td><td class="col-cov">지수형 — 지하철 30분↑ 지연 시 대체교통비 월1회 최대 3만원 자동지급</td><td class="col-price price">소액</td><td class="col-tgt">수도권 통근</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://www.g-enews.com/article/Finance/2025/08/202508071632301958a6e8311f64_1" target="_blank">글로벌&#8599;</a></td></tr>
+          <tr><td class="col-prod">사계절 미니보험(여름)</td><td class="col-ins"><span class="insurer">삼성화재</span></td><td class="col-cov">16일~3개월 · 여름 장염·열사병 등 계절질환 보장</td><td class="col-price price">900원~2만원대</td><td class="col-tgt">계절질환</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://news.dealsitetv.com/articles/159894" target="_blank">딜사이트&#8599;</a></td></tr>
+          <tr><td class="col-prod">날씨보험(일반)</td><td class="col-ins"><span class="insurer">디지털손보</span></td><td class="col-cov">폭우·폭설·폭염 등 특정 기상현상 발생 시 보장</td><td class="col-price price">미니보험 수준</td><td class="col-tgt">야외·자영업</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://kbthink.com/insurance/trend/mini.html" target="_blank">KB&#8599;</a></td></tr>
+          <tr><td class="col-prod">이벤트 취소 보험</td><td class="col-ins"><span class="insurer">손보 다수</span></td><td class="col-cov">결혼식·공연·여행 등 일정 취소 시 금전적 손실 보장</td><td class="col-price price">소액</td><td class="col-tgt">행사 주최·참가</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://blog.signalplanner.co.kr/13750/" target="_blank">시그널&#8599;</a></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>PBM 시사점</b> — 지하철지연보험이 "객관 지표 충족→자동지급" 지수형 선례. 개인 폭염보험은 빈 시장(보험료 풀로 경제성 부족) → 정부재원+PBM 자동화로만 성립.</div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-head"><span class="dot"></span>레저·라이프스타일<span class="count">롯데 앨리스 중심</span></div>
+      <table class="detailtable">
+        <thead><tr><th class="col-prod">상품명</th><th class="col-ins">보험사</th><th class="col-cov">보장내용</th><th class="col-price">보험료</th><th class="col-tgt">타겟</th><th class="col-usr">실사용자</th><th class="col-src">출처</th></tr></thead>
+        <tbody>
+          <tr><td class="col-prod">스키 레저 상해보험</td><td class="col-ins"><span class="insurer">롯데손보</span></td><td class="col-cov">스키·보드 등 겨울스포츠 부상 보장 (19~59세)</td><td class="col-price price">1,800원</td><td class="col-tgt">겨울스포츠</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://www.viva100.com/article/20250206500634" target="_blank">브릿지&#8599;</a></td></tr>
+          <tr><td class="col-prod">골프보험</td><td class="col-ins"><span class="insurer">롯데손보</span></td><td class="col-cov">골프 중 사고·홀인원 뒷풀이 비용 보장</td><td class="col-price price">소액</td><td class="col-tgt">4050 골퍼</td><td class="col-usr users">40대+ 89%</td><td class="col-src"><a href="https://www.seoul.co.kr/news/economy/finance/2025/08/25/20250825020005" target="_blank">서울&#8599;</a></td></tr>
+          <tr><td class="col-prod">운동보험 4종</td><td class="col-ins"><span class="insurer">신한EZ</span></td><td class="col-cov">골프·아웃도어·자전거·국내여행 중 사고 보장</td><td class="col-price price">1일 ~1,200원</td><td class="col-tgt">MZ 운동</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://seo.goover.ai/report/202412/go-public-report-ko-5b86d18b-f365-47d1-b538-67268f1f7f8c-0-0.html" target="_blank">goover&#8599;</a></td></tr>
+          <tr><td class="col-prod">덕밍아웃 보험</td><td class="col-ins"><span class="insurer">롯데(앨리스)</span></td><td class="col-cov">아이돌 공연·굿즈 거래 중 상해·피해 (최대 50만원)</td><td class="col-price price">소액</td><td class="col-tgt">팬덤 2030</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://www.dailyenews.co.kr/news/articleView.html?idxno=46924" target="_blank">데일리e&#8599;</a></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>메모</b> — 롯데 앨리스 미니보험 27종, 누적계약 45만건+. 가입자 절반 이상이 4050 중장년.</div>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-head"><span class="dot"></span>생활·교통·직업군<span class="count">생보·디지털사</span></div>
+      <table class="detailtable">
+        <thead><tr><th class="col-prod">상품명</th><th class="col-ins">보험사</th><th class="col-cov">보장내용</th><th class="col-price">보험료</th><th class="col-tgt">타겟</th><th class="col-usr">실사용자</th><th class="col-src">출처</th></tr></thead>
+        <tbody>
+          <tr><td class="col-prod">원데이 자동차보험</td><td class="col-ins"><span class="insurer">하나손보</span></td><td class="col-cov">하루(1일) 단위 자동차보험 · 국내 최초·누적 가입 1위</td><td class="col-price price">1일 단위 소액</td><td class="col-tgt">단기 운전자</td><td class="col-usr users">원데이 1위</td><td class="col-src"><a href="https://apps.apple.com/us/app/id530054969" target="_blank">앱스토어&#8599;</a></td></tr>
+          <tr><td class="col-prod">오토바이 시간제 보험</td><td class="col-ins"><span class="insurer">손보 다수</span></td><td class="col-cov">배달한 시간만큼 보험료 산정 · 만 21세부터 가입(’26 확대)</td><td class="col-price price">시간 단위 종량</td><td class="col-tgt">배달 라이더</td><td class="col-usr users">18.6만대 (’25.6)</td><td class="col-src"><a href="https://kbthink.com/insurance/trend/motorcycle.html" target="_blank">KB&#8599;</a></td></tr>
+          <tr><td class="col-prod">소방관 미니보험</td><td class="col-ins"><span class="insurer">메트라이프</span></td><td class="col-cov">1년 재해사망·장해·골절·중증화상 보장</td><td class="col-price price">3,400~5,150원<span class="na"> /40세</span></td><td class="col-tgt">소방공무원</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://news.dealsitetv.com/articles/159894" target="_blank">딜사이트&#8599;</a></td></tr>
+          <tr><td class="col-prod">라이더·대리운전 상해</td><td class="col-ins"><span class="insurer">손보 다수</span></td><td class="col-cov">배달·대리 직업군 하루·한달 단위 상해보험</td><td class="col-price price">일/월 소액</td><td class="col-tgt">플랫폼 노동</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://kbthink.com/insurance/trend/mini.html" target="_blank">KB&#8599;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-head"><span class="dot"></span>건강·질병<span class="count">집중보장형</span></div>
+      <table class="detailtable">
+        <thead><tr><th class="col-prod">상품명</th><th class="col-ins">보험사</th><th class="col-cov">보장내용</th><th class="col-price">보험료</th><th class="col-tgt">타겟</th><th class="col-usr">실사용자</th><th class="col-src">출처</th></tr></thead>
+        <tbody>
+          <tr><td class="col-prod">미니 암보험</td><td class="col-ins"><span class="insurer">롯데(앨리스)</span></td><td class="col-cov">적은 보험료로 특정 암 진단비·치료비 집중 보장</td><td class="col-price price">월 소액</td><td class="col-tgt">2030~4050</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://alice.lotteins.co.kr/" target="_blank">앨리스&#8599;</a></td></tr>
+          <tr><td class="col-prod">용종/독감 케어</td><td class="col-ins"><span class="insurer">NH농협생명</span></td><td class="col-cov">용종 진단 10만원·독감 진단 20만원 지급</td><td class="col-price price">월 소액</td><td class="col-tgt">생활밀착</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://seo.goover.ai/report/202412/go-public-report-ko-5b86d18b-f365-47d1-b538-67268f1f7f8c-0-0.html" target="_blank">goover&#8599;</a></td></tr>
+          <tr><td class="col-prod">우리WON 미니상해·깁스</td><td class="col-ins"><span class="insurer">동양·ABL</span></td><td class="col-cov">상해·골절(깁스) 등 특정 위험 단기 집중 보장</td><td class="col-price price">몇백~몇천원</td><td class="col-tgt">젊은층</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://www.segye.com/newsView/20251020515109" target="_blank">세계&#8599;</a></td></tr>
+          <tr><td class="col-prod">입원/통원 보험</td><td class="col-ins"><span class="insurer">손보 다수</span></td><td class="col-cov">하루 단위 입원비·통원치료비로 의료비 부담 경감</td><td class="col-price price">하루 소액</td><td class="col-tgt">의료비 대비</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://beed.kr/posts/miniboheom-geunyang-boheomirang-mweoga-dareuji" target="_blank">beed&#8599;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-head"><span class="dot"></span>재물·전자기기<span class="count">통신사 연계</span></div>
+      <table class="detailtable">
+        <thead><tr><th class="col-prod">상품명</th><th class="col-ins">보험사</th><th class="col-cov">보장내용</th><th class="col-price">보험료</th><th class="col-tgt">타겟</th><th class="col-usr">실사용자</th><th class="col-src">출처</th></tr></thead>
+        <tbody>
+          <tr><td class="col-prod">스마트폰 파손/분실 보험</td><td class="col-ins"><span class="insurer">통신사·손보</span></td><td class="col-cov">휴대폰 파손·분실 시 수리비·교체비 보장 (종합형/파손형)</td><td class="col-price price">월 소액</td><td class="col-tgt">고가폰 사용자</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://beed.kr/posts/miniboheom-geunyang-boheomirang-mweoga-dareuji" target="_blank">beed&#8599;</a></td></tr>
+          <tr><td class="col-prod">전자기기 보험</td><td class="col-ins"><span class="insurer">손보 다수</span></td><td class="col-cov">노트북·태블릿 등 고가 전자기기 파손·도난 손해 보장</td><td class="col-price price">월 소액</td><td class="col-tgt">기기 사용자</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://beed.kr/posts/miniboheom-geunyang-boheomirang-mweoga-dareuji" target="_blank">beed&#8599;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cat-block">
+      <div class="cat-head"><span class="dot"></span>반려동물<span class="count">단기형</span></div>
+      <table class="detailtable">
+        <thead><tr><th class="col-prod">상품명</th><th class="col-ins">보험사</th><th class="col-cov">보장내용</th><th class="col-price">보험료</th><th class="col-tgt">타겟</th><th class="col-usr">실사용자</th><th class="col-src">출처</th></tr></thead>
+        <tbody>
+          <tr><td class="col-prod">펫보험(미니)</td><td class="col-ins"><span class="insurer">메리츠화재</span></td><td class="col-cov">단기 반려동물 진료비 일부·특정 상황 보장</td><td class="col-price price">상품별 상이</td><td class="col-tgt">반려인</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://store.meritzfire.com/pet/product.do" target="_blank">메리츠&#8599;</a></td></tr>
+          <tr><td class="col-prod">하나 펫사랑보험</td><td class="col-ins"><span class="insurer">하나손보</span></td><td class="col-cov">반려동물 진료비·배상책임 보장</td><td class="col-price price">상품별 상이</td><td class="col-tgt">반려인</td><td class="col-usr na">비공개</td><td class="col-src"><a href="https://www.hanainsure.co.kr/w/product/accidentHealth/petLoveIntro" target="_blank">하나&#8599;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const btns=document.querySelectorAll('.nav button');
+  const pages=document.querySelectorAll('.page');
+  function show(p){
+    btns.forEach(b=>b.classList.toggle('active',b.dataset.p===p));
+    pages.forEach(pg=>pg.classList.toggle('active',pg.id===p));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+  document.getElementById('link-detail').addEventListener('click',()=>show('detail'));
+  document.getElementById('backbtn').addEventListener('click',()=>show('overview'));
+</script>
+</body>
+</html>
